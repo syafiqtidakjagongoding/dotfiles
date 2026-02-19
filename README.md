@@ -5,7 +5,7 @@
 ### Arch based
 ```
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-yay -S swaync waybar wlogout neofetch hyprlock hyprland stow 
+yay -S swaync waybar wlogout hyprlock hyprland stow 
 ```
 
 ### 2. Symlink with stow
