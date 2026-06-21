@@ -24,6 +24,11 @@ return {
     end,
   },
   {
+    "goerz/jupytext.nvim",
+    version = "0.2.0",
+    opts = {}, -- see Options
+  },
+  {
     "nvim-tree/nvim-tree.lua",
     opts = {
       diagnostics = {
@@ -69,7 +74,7 @@ return {
       -- if set to `nil` then no specific condition is applied
       condition = nil,
       write_all_buffers = false, -- write all buffers when the current one meets `condition`
-      noautocmd = false, -- do not execute autocmds when saving
+      noautocmd = true, -- do not execute autocmds when saving
       lockmarks = false, -- lock marks when saving, see `:h lockmarks` for more details
       debounce_delay = 1000, -- delay after which a pending save is executed
       -- log debug messages to 'auto-save.log' file in neovim cache directory, set to `true` to enable
@@ -84,132 +89,13 @@ return {
     },
     event = "VeryLazy",
     config = function()
-      require("dapui").setup {
-        icons = { expanded = "▾", collapsed = "▸" },
-        layouts = {
-          {
-            elements = {
-              { id = "scopes", size = 0.25 },
-              "breakpoints",
-              "stacks",
-              "watches",
-            },
-            size = 10, -- columns
-            position = "bottom",
-          },
-        },
-      }
+      require("dapui").setup()
     end,
   },
-  {
-    'MeanderingProgrammer/render-markdown.nvim',
-    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },            -- if you use the mini.nvim suite
-    opts = {},
-  },
-  {
-    "iamcco/markdown-preview.nvim",
-    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-    build = "cd app && yarn install",
-    init = function()
-      vim.g.mkdp_filetypes = { "markdown" }
-    end,
-    ft = { "markdown" },
-  },
-  {
-    "akinsho/flutter-tools.nvim",
-    event = "VeryLazy",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "stevearc/dressing.nvim",
-    },
-    config = function()
-      require("flutter-tools").setup {
-        flutter_path = "/home/syafiq/flutter/bin/flutter",
-        fvm = false,
-        asdf = false,
-        widget_guides = { enabled = true },
-        lsp = {
-          settings = {
-            showtodos = true,
-            completefunctioncalls = true,
-            analysisexcludedfolders = {
-              vim.fn.expand "$Home/.pub-cache",
-            },
-            renamefileswithclasses = "prompt",
-            updateimportsonrename = true,
-            enablesnippets = true,
-          },
-        },
-        debugger = {
-          enabled = true,
-          run_via_dap = true,
-          exception_breakpoints = {},
-          register_configurations = function(paths)
-            local dap = require "dap"
-            -- See also: https://github.com/akinsho/flutter-tools.nvim/pull/292
-            dap.adapters.dart = {
-              type = "executable",
-              command = paths.flutter_bin,
-              args = { "debug-adapter" },
-            }
-            dap.configurations.dart = {}
-            require("dap.ext.vscode").load_launchjs()
-          end,
-        },
-      }
-    end,
-  },
-
   {
     "neovim/nvim-lspconfig",
     config = function()
       require "configs.lspconfig"
-    end,
-  },
-  {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {
-      ensure_installed = {
-        "bash",
-        "cpp",
-        "cmake",
-        "c",
-        "html",
-        "javascript",
-        "json",
-        "go",
-        "gomod",
-        "vue",
-        "dart",
-        "css",
-        "ninja",
-        "rst",
-        "gowork",
-        "gosum",
-        "tsx",
-        "lua",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "dockerfile",
-        "jsx",
-        "typescript",
-        "vim",
-        "vimdoc",
-        "rust",
-        "ron",
-        "yaml",
-        "php",
-        "blade",
-        "php_only",
-      },
-      highlight = { enable = true },
-      indent = { enable = true },
-    },
-    config = function(_, opts)
-      require("nvim-treesitter.configs").setup(opts)
     end,
   },
   {
@@ -235,6 +121,7 @@ return {
       },
     },
   },
+
   -- Plugin Error lens
   {
     "chikko80/error-lens.nvim",
@@ -345,40 +232,6 @@ return {
       })
 
       return opts
-    end,
-  },
-  {
-    "3rd/image.nvim",
-    build = false, -- so that it doesn't build the rock https://github.com/3rd/image.nvim/issues/91#issuecomment-2453430239
-    opts = {
-      processor = "magick_cli",
-    },
-  },
-  {
-    "okuuva/auto-save.nvim",
-    version = "^1.0.0", -- see https://devhints.io/semver, alternatively use '*' to use the latest tagged release
-    event = { "InsertLeave", "TextChanged" }, -- optional for lazy loading on trigger events
-    opts = {
-      enabled = true, -- start auto-save when the plugin is loaded (i.e. when your package manager loads it)
-      trigger_events = { -- See :h events
-        immediate_save = { "BufLeave", "FocusLost", "QuitPre", "VimSuspend" }, -- vim events that trigger an immediate save
-        defer_save = { "InsertLeave", "TextChanged" }, -- vim events that trigger a deferred save (saves after `debounce_delay`)
-        cancel_deferred_save = { "InsertEnter" }, -- vim events that cancel a pending deferred save
-      },
-      -- function that takes the buffer handle and determines whether to save the current buffer or not
-      -- return true: if buffer is ok to be saved
-      -- return false: if it's not ok to be saved
-      -- if set to `nil` then no specific condition is applied
-      condition = nil,
-      write_all_buffers = false, -- write all buffers when the current one meets `condition`
-      noautocmd = false, -- do not execute autocmds when saving
-      lockmarks = false, -- lock marks when saving, see `:h lockmarks` for more details
-      debounce_delay = 1000, -- delay after which a pending save is executed
-      -- log debug messages to 'auto-save.log' file in neovim cache directory, set to `true` to enable
-      debug = false,
-    },
-    config = function(_, opts)
-      require("auto-save").setup(opts)
     end,
   },
 }

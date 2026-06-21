@@ -46,29 +46,35 @@ eval "$(zoxide init zsh)"
 eval "$(pyenv init - zsh)"
 source <(fzf --zsh)
 
-# 5. LAZY LOAD NVM (Biar nggak berat)
-load_nvm() {
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-}
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-# Buat placeholder agar perintah ini memicu load_nvm
-nvm node npm yarn npx() {
-  unset -f nvm node npm yarn npx
-  load_nvm
-  $0 "$@"
-}
 # 6. ALIASES
 alias vi="nvim"
 alias vim="nvim"
 alias nv="nvim"
 alias ls="eza"
-alias cat="bat"
 alias ll="ls -alh"
 alias ai="tgpt"
-alias winbox="wine /opt/winbox/winbox64.exe"
+alias antigravity="/opt/Antigravity IDE/bin/antigravity-ide"
+
+export OLLAMA_API_BASE="http://localhost:11434"
+export CHROME_EXECUTABLE="/usr/bin/chromium"
+export TERMINAL="foot"
 
 # 7. EXTERNAL FILES
 [ -f ~/.sharedrc ] && source ~/.sharedrc
+[ -f ~/.hiddenrc ] && source ~/.hiddenrc
 [[ -e ~/.phpbrew/bashrc ]] && source ~/.phpbrew/bashrc
+
+# opencode
+export PATH=/home/syafiq/.opencode/bin:$PATH
+
+alias code=/opt/vscode/code
+
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+#phpbrew use php-8.3.30

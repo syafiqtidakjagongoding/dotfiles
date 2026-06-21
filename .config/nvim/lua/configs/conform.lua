@@ -12,7 +12,7 @@ local options = {
     typescriptreact = { "biome" },
     vue = { "prettier" },
 
-    json = { "biome" },
+    json = { "biome", "prettier", "jq" },
     jsonc = { "biome" },
     -- Backend & System
     php = { "php_cs_fixer" },
